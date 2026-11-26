@@ -1,1 +1,2 @@
-ansible_host: ip_client1
+# Remplacer par l'IP de la machine cible (ex: node2 du lab)
+ansible_host: 10.0.36.5

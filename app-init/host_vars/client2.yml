@@ -1,1 +1,2 @@
-ansible_host: ip_client2
+# Remplacer par l'IP de la machine staging (ex: node1 du lab)
+ansible_host: 10.0.36.4

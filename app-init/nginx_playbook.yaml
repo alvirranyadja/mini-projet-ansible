@@ -38,10 +38,12 @@
         name: nginx
         state: latest
 
-    - name: Restart nginx
-      service:
-        name: nginx
-        state: restarted
+    - name: Start nginx without systemd
+      shell: pgrep -x nginx >/dev/null && echo already_running || /usr/sbin/nginx
+      args:
+        warn: false
+      register: nginx_start
+      changed_when: "'already_running' not in nginx_start.stdout"
       notify: Check HTTP Service
 
     - name: Template index.html-easter_egg.j2 to index.html on target
