@@ -4,8 +4,6 @@ Automatisation du déploiement d’une application web avec **Ansible** :
 1. **Partie 1** — playbook simple (Nginx système + page HTML + jeu)
 2. **Partie 2** — rôles Ansible + **Docker** + Nginx en **reverse proxy**
 
-Lab utilisé : [EazyTraining Docker Labs](https://docker.labs.eazytraining.fr/) (`devops` / `devops`)
-
 ---
 
 ## Architecture
@@ -107,15 +105,6 @@ ansible prod -m ping
 ansible-playbook nginx_playbook.yaml -v
 ```
 
-### Note lab EazyTraining
-
-Sur ce lab, PID 1 = `sh` (pas systemd). Le module `service` échoue avec
-`Could not find the requested service nginx`. La tâche de démarrage utilise donc :
-
-```yaml
-- name: Start nginx without systemd
-  shell: pgrep -x nginx >/dev/null && echo already_running || /usr/sbin/nginx
-```
 
 ### Résultat attendu
 
@@ -196,6 +185,20 @@ ssh root@<IP_NODE2> "docker ps"
 
 ![Partie 2 — HTTP 200](docs/preuves/04-partie2-http.png)
 
+### Preuves navigateur (pages déployées)
+
+Page servie via le **proxy Nginx** (`:80`) — template Jinja2 + mention `Managed by Ansible` :
+
+![Page Mastering Ansible — proxy :80](docs/preuves/05-page-nginx-proxy-80.png)
+
+Même application exposée directement sur le conteneur webapp (`:8082`) :
+
+![Page Mastering Ansible — webapp :8082](docs/preuves/06-page-webapp-8082.png)
+
+Jeu **Playbook Stacker** déployé avec le playbook :
+
+![Jeu Playbook Stacker](docs/preuves/07-page-playbook-stacker.png)
+
 ---
 
 ## Concepts Ansible couverts
@@ -217,4 +220,4 @@ ssh root@<IP_NODE2> "docker ps"
 
 **Alvir** — [github.com/alvirranyadja](https://github.com/alvirranyadja)
 
-Projet réalisé dans le cadre du bootcamp DevOps EazyTraining.
+
