@@ -1,0 +1,42 @@
+---
+- name: Ensure app content directory exists
+  file:
+    path: "{{ target_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Deploy index.html from template
+  template:
+    src: index.html.j2
+    dest: "{{ target_dir }}/index.html"
+    mode: "0644"
+
+- name: Install unzip
+  package:
+    name: unzip
+    state: present
+
+- name: Unarchive playbook stacker game
+  unarchive:
+    src: playbook_stacker.zip
+    dest: "{{ target_dir }}"
+    mode: "0755"
+
+- name: Pull nginx image for webapp
+  docker_image:
+    name: nginx
+    tag: latest
+    pull: yes
+
+- name: Run webapp container behind nginx proxy
+  docker_container:
+    name: "{{ container_name }}"
+    image: nginx:latest
+    state: started
+    restart: true
+    ports:
+      - "{{ app_port }}:80"
+    networks:
+      - name: custom_net
+    volumes:
+      - "{{ target_dir }}:/usr/share/nginx/html:ro"
